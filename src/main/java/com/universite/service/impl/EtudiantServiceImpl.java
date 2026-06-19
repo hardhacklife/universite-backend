@@ -5,6 +5,7 @@ import com.universite.entity.Etudiant;
 import com.universite.export.ExcelExporter;
 import com.universite.mapper.EtudiantMapper;
 import com.universite.repository.EtudiantRepository;
+import com.universite.repository.FormationRepository;
 import com.universite.service.EtudiantService;
 
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class EtudiantServiceImpl
         implements EtudiantService {
 
     private final EtudiantRepository etudiantRepository;
+    private final FormationRepository formationRepository;
 
     @Override
     public Etudiant ajouterEtudiant(
@@ -37,6 +39,13 @@ public class EtudiantServiceImpl
                     "INE déjà utilisé"
             );
         }
+
+        if (etudiant.getFormation() == null || etudiant.getFormation().getId() == null) {
+            throw new RuntimeException("Formation obligatoire");
+        }
+
+        formationRepository.findById(etudiant.getFormation().getId())
+                .orElseThrow(() -> new RuntimeException("Formation introuvable"));
 
         return etudiantRepository.save(etudiant);
     }
@@ -67,6 +76,19 @@ public class EtudiantServiceImpl
         Etudiant existing =
                 getEtudiantById(id);
 
+        if (etudiantRepository.findByIne(etudiant.getIne())
+                .filter(found -> !found.getId().equals(id))
+                .isPresent()) {
+            throw new RuntimeException("INE déjà utilisé par un autre étudiant");
+        }
+
+        if (etudiant.getFormation() == null || etudiant.getFormation().getId() == null) {
+            throw new RuntimeException("Formation obligatoire");
+        }
+
+        formationRepository.findById(etudiant.getFormation().getId())
+                .orElseThrow(() -> new RuntimeException("Formation introuvable"));
+
         existing.setNom(etudiant.getNom());
         existing.setPrenom(etudiant.getPrenom());
         existing.setIne(etudiant.getIne());
@@ -79,6 +101,15 @@ public class EtudiantServiceImpl
         );
         existing.setAnneeSortie(
                 etudiant.getAnneeSortie()
+        );
+        existing.setPromo(
+                etudiant.getPromo()
+        );
+        existing.setDiplomes(
+                etudiant.getDiplomes()
+        );
+        existing.setAutresFormations(
+                etudiant.getAutresFormations()
         );
         existing.setFormation(
                 etudiant.getFormation()

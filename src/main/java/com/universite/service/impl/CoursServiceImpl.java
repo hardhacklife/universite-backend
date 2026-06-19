@@ -34,6 +34,9 @@ public class CoursServiceImpl implements CoursService {
                 .semestre(request.getSemestre())
                 .coefficient(request.getCoefficient())
                 .formation(formation)
+                .lienPdfCours(request.getLienPdfCours())
+                .lienPdfTd(request.getLienPdfTd())
+                .lienMeet(request.getLienMeet())
                 .build();
 
         coursRepository.save(cours);
@@ -58,6 +61,9 @@ public class CoursServiceImpl implements CoursService {
         cours.setSemestre(request.getSemestre());
         cours.setCoefficient(request.getCoefficient());
         cours.setFormation(formation);
+        cours.setLienPdfCours(request.getLienPdfCours());
+        cours.setLienPdfTd(request.getLienPdfTd());
+        cours.setLienMeet(request.getLienMeet());
 
         coursRepository.save(cours);
         return mapToResponse(cours);
@@ -100,6 +106,9 @@ public class CoursServiceImpl implements CoursService {
                 .coefficient(cours.getCoefficient())
                 .formationId(cours.getFormation().getId())
                 .formationNom(cours.getFormation().getNom())
+                .lienPdfCours(cours.getLienPdfCours())
+                .lienPdfTd(cours.getLienPdfTd())
+                .lienMeet(cours.getLienMeet())
                 .build();
     }
 }

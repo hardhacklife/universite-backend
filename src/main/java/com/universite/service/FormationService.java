@@ -9,5 +9,9 @@ public interface FormationService {
     Formation ajouterFormation(Formation formation);
 
     List<Formation> getAllFormations();
+
+    Formation modifierFormation(Long id, Formation formation);
+
+    void supprimerFormation(Long id);
 }
 

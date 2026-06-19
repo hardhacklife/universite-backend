@@ -16,8 +16,11 @@ public class DashboardController {
 
     @GetMapping("/statistiques")
     public StatistiqueDTO getStatistiques() {
+        return dashboardService.getStatistiques();
+    }
 
-        return dashboardService
-                .getStatistiques();
+    @GetMapping("/stats")
+    public StatistiqueDTO getStats() {
+        return dashboardService.getStatistiques();
     }
 }

@@ -31,4 +31,13 @@ public class Cours {
     @ManyToOne
     @JoinColumn(name = "formation_id", nullable = false)
     private Formation formation;
+
+    @Column(name = "lien_pdf_cours")
+    private String lienPdfCours;
+
+    @Column(name = "lien_pdf_td")
+    private String lienPdfTd;
+
+    @Column(name = "lien_meet")
+    private String lienMeet;
 }

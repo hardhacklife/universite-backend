@@ -9,4 +9,7 @@ public class CoursRequest {
     private String semestre;
     private Double coefficient;
     private Long formationId;
+    private String lienPdfCours;
+    private String lienPdfTd;
+    private String lienMeet;
 }

@@ -19,9 +19,21 @@ public class FiliereServiceImpl implements FiliereService {
     @Override
     public FiliereResponse create(FiliereRequest request) {
 
+        String nom = request.getNom() == null ? "" : request.getNom().trim();
+        String description = request.getDescription() == null ? "" : request.getDescription().trim();
+
+        if (nom.isBlank()) {
+            throw new RuntimeException("Le nom de la filière est obligatoire");
+        }
+
+        filiereRepository.findByNomIgnoreCase(nom)
+                .ifPresent(existing -> {
+                    throw new RuntimeException("Une filière avec ce nom existe déjà");
+                });
+
         Filiere filiere = Filiere.builder()
-                .nom(request.getNom())
-                .description(request.getDescription())
+                .nom(nom)
+                .description(description)
                 .build();
 
         filiereRepository.save(filiere);
@@ -57,8 +69,22 @@ public class FiliereServiceImpl implements FiliereService {
                         new RuntimeException("Filière introuvable")
                 );
 
-        filiere.setNom(request.getNom());
-        filiere.setDescription(request.getDescription());
+        String nom = request.getNom() == null ? "" : request.getNom().trim();
+        String description = request.getDescription() == null ? "" : request.getDescription().trim();
+
+        if (nom.isBlank()) {
+            throw new RuntimeException("Le nom de la filière est obligatoire");
+        }
+
+        filiereRepository.findByNomIgnoreCase(nom)
+                .ifPresent(existing -> {
+                    if (!existing.getId().equals(id)) {
+                        throw new RuntimeException("Une filière avec ce nom existe déjà");
+                    }
+                });
+
+        filiere.setNom(nom);
+        filiere.setDescription(description);
 
         filiereRepository.save(filiere);
 
@@ -68,7 +94,12 @@ public class FiliereServiceImpl implements FiliereService {
     @Override
     public void delete(Long id) {
 
-        filiereRepository.deleteById(id);
+        Filiere filiere = filiereRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Filière introuvable")
+                );
+
+        filiereRepository.delete(filiere);
     }
 
     private FiliereResponse mapToResponse(Filiere filiere) {

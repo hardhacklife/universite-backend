@@ -11,6 +11,10 @@ public class StatistiqueDTO {
 
     private long totalFormations;
 
+    private long totalFilieres;
+
+    private long etudiantsActifs;
+
     private long totalHommes;
 
     private long totalFemmes;

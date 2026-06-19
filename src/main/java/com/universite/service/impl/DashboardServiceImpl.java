@@ -2,6 +2,7 @@ package com.universite.service.impl;
 
 import com.universite.dto.StatistiqueDTO;
 import com.universite.repository.EtudiantRepository;
+import com.universite.repository.FiliereRepository;
 import com.universite.repository.FormationRepository;
 import com.universite.service.DashboardService;
 
@@ -16,6 +17,7 @@ public class DashboardServiceImpl
 
     private final EtudiantRepository etudiantRepository;
     private final FormationRepository formationRepository;
+    private final FiliereRepository filiereRepository;
 
     @Override
     public StatistiqueDTO getStatistiques() {
@@ -25,6 +27,12 @@ public class DashboardServiceImpl
 
         long totalFormations =
                 formationRepository.count();
+
+        long totalFilieres =
+                filiereRepository.count();
+
+        long etudiantsActifs =
+                totalEtudiants;
 
         long totalHommes =
                 etudiantRepository
@@ -37,6 +45,8 @@ public class DashboardServiceImpl
         return StatistiqueDTO.builder()
                 .totalEtudiants(totalEtudiants)
                 .totalFormations(totalFormations)
+                .totalFilieres(totalFilieres)
+                .etudiantsActifs(etudiantsActifs)
                 .totalHommes(totalHommes)
                 .totalFemmes(totalFemmes)
                 .build();

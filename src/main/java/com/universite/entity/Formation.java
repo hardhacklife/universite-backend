@@ -1,11 +1,14 @@
 package com.universite.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -25,6 +28,9 @@ public class Formation {
 
     private String typeFormation;
 
+    // Champ aligné frontend
+    private String type;
+
     private String niveau;
 
     private LocalDate dateDebut;
@@ -33,14 +39,22 @@ public class Formation {
 
     private BigDecimal montant;
 
+    // Champ aligné frontend
+    private BigDecimal montantFinancement;
+
     private String typeFinancement;
+
+    private Integer nombreFormesHommes;
+
+    private Integer nombreFormesFemmes;
 
     // =========================
     // RELATION FILIERE
     // =========================
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "filiere_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "formations"})
     private Filiere filiere;
 
     // =========================
@@ -50,5 +64,10 @@ public class Formation {
     @OneToMany(mappedBy = "formation")
     @JsonIgnore
     private List<Etudiant> etudiants;
+
+    @OneToMany(mappedBy = "formation", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    @Builder.Default
+    private List<Matiere> matieres = new ArrayList<>();
 }
 

@@ -13,4 +13,7 @@ public class CoursResponse {
     private Double coefficient;
     private Long formationId;
     private String formationNom;
+    private String lienPdfCours;
+    private String lienPdfTd;
+    private String lienMeet;
 }

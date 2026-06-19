@@ -1,5 +1,6 @@
 package com.universite.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -42,7 +43,14 @@ public class Etudiant {
     @NotNull(message = "Année sortie obligatoire")
     private Integer anneeSortie;
 
-    @ManyToOne
+    private String promo;
+
+    private String diplomes;
+
+    private String autresFormations;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "formation_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "etudiants", "matieres"})
     private Formation formation;
 }

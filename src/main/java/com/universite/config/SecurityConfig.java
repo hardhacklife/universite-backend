@@ -51,12 +51,30 @@ public class SecurityConfig {
                                 "/api/auth/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
-                                "/swagger-ui.html"
+                                "/swagger-ui.html",
+                                "/uploads/**"
                         ).permitAll()
+
+                        // Lecture publique pour débloquer le frontend (listes)
+                        .requestMatchers(HttpMethod.GET, "/api/formations/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/filieres/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/etudiants/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/dashboard/**").permitAll()
+
+                        .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
 
                         .requestMatchers("/api/filieres/**")
                         .hasAnyAuthority(
-                                "ADMIN"
+                                "ADMIN",
+                                "PROFESSEUR",
+                                "RESPONSABLE_FORMATION"
+                        )
+
+                        .requestMatchers(HttpMethod.GET, "/api/cours/**")
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "PROFESSEUR",
+                                "ETUDIANT"
                         )
 
                         .requestMatchers("/api/cours/**")
@@ -65,30 +83,53 @@ public class SecurityConfig {
                                 "PROFESSEUR"
                         )
 
-                        .requestMatchers(HttpMethod.GET, "/api/dashboard/**")
-                        .hasAnyAuthority(
-                                "ADMIN",
-                                "PROFESSEUR",
-                                "ETUDIANT"
-                        )
-
-                        .requestMatchers(HttpMethod.GET, "/api/etudiants/**")
-                        .hasAnyAuthority(
-                                "ADMIN",
-                                "PROFESSEUR",
-                                "ETUDIANT"
-                        )
-
                         .requestMatchers("/api/etudiants/**")
                         .hasAnyAuthority(
                                 "ADMIN",
-                                "PROFESSEUR"
+                                "PROFESSEUR",
+                                "RESPONSABLE_FORMATION"
                         )
 
                         .requestMatchers("/api/formations/**")
                         .hasAnyAuthority(
                                 "ADMIN",
-                                "PROFESSEUR"
+                                "PROFESSEUR",
+                                "RESPONSABLE_FORMATION",
+                                "ENSEIGNANT_ASSOCIE"
+                        )
+
+                        .requestMatchers(HttpMethod.GET, "/api/communications/**")
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "PROFESSEUR",
+                                "ENSEIGNANT_ASSOCIE",
+                                "RESPONSABLE_FORMATION",
+                                "TUTEUR",
+                                "ETUDIANT"
+                        )
+
+                        .requestMatchers("/api/communications/**")
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "PROFESSEUR",
+                                "ENSEIGNANT_ASSOCIE",
+                                "RESPONSABLE_FORMATION",
+                                "TUTEUR"
+                        )
+
+                        .requestMatchers(HttpMethod.GET, "/api/administration/**")
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "RESPONSABLE_FORMATION"
+                        )
+
+                        .requestMatchers("/api/administration/**")
+                        .hasAuthority("ADMIN")
+
+                        .requestMatchers("/api/insertion/**")
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "RESPONSABLE_FORMATION"
                         )
 
                         .anyRequest().authenticated()
