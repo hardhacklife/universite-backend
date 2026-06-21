@@ -66,10 +66,6 @@ BEGIN
 END $$;
 
 -- 7. Nettoyer la table etudiants (colonnes legacy)
-UPDATE etudiants
-SET annee_entree = annee_debut
-WHERE annee_entree IS NULL AND annee_debut IS NOT NULL;
-
 ALTER TABLE etudiants ALTER COLUMN nom DROP NOT NULL;
 ALTER TABLE etudiants ALTER COLUMN prenom DROP NOT NULL;
 ALTER TABLE etudiants ALTER COLUMN genre DROP NOT NULL;
@@ -79,6 +75,8 @@ ALTER TABLE etudiants DROP COLUMN IF EXISTS nom;
 ALTER TABLE etudiants DROP COLUMN IF EXISTS prenom;
 ALTER TABLE etudiants DROP COLUMN IF EXISTS genre;
 ALTER TABLE etudiants DROP COLUMN IF EXISTS annee_debut;
+ALTER TABLE etudiants DROP COLUMN IF EXISTS annee_entree;
+ALTER TABLE etudiants DROP COLUMN IF EXISTS annee_sortie;
 ALTER TABLE etudiants DROP COLUMN IF EXISTS formation_id;
 
 -- 8. Catalogue : années académiques + colonnes slug/titre

@@ -16,8 +16,6 @@ public class UpdatePersonnelRequest {
     private String grade;
     private String specialite;
     private String ine;
-    private Integer anneeEntree;
-    private Integer anneeSortie;
     private String tutorGroup;
     private String partnerZone;
     private Integer modulesManaged;

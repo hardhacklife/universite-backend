@@ -29,12 +29,6 @@ public class Etudiant {
     @Column(name = "date_naissance")
     private LocalDate dateNaissance;
 
-    @Column(name = "annee_entree")
-    private Integer anneeEntree;
-
-    @Column(name = "annee_sortie")
-    private Integer anneeSortie;
-
     @NotNull(message = "Le niveau est obligatoire")
     @Enumerated(EnumType.STRING)
     @Column(name = "niveau", nullable = false)

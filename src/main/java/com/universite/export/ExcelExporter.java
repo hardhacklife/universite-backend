@@ -26,8 +26,6 @@ public class ExcelExporter {
             headerRow.createCell(3).setCellValue("Email");
             headerRow.createCell(4).setCellValue("Promotion");
             headerRow.createCell(5).setCellValue("Formation");
-            headerRow.createCell(6).setCellValue("Année Entrée");
-            headerRow.createCell(7).setCellValue("Année Sortie");
 
             int rowIdx = 1;
 
@@ -47,12 +45,6 @@ public class ExcelExporter {
                                 && etudiant.getPromotion().getFormation() != null
                                 ? etudiant.getPromotion().getFormation().getNom()
                                 : ""
-                );
-                row.createCell(6).setCellValue(
-                        etudiant.getAnneeEntree() != null ? etudiant.getAnneeEntree() : 0
-                );
-                row.createCell(7).setCellValue(
-                        etudiant.getAnneeSortie() != null ? etudiant.getAnneeSortie() : 0
                 );
             }
 

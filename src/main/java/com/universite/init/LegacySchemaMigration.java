@@ -361,19 +361,8 @@ public class LegacySchemaMigration implements CommandLineRunner {
             return;
         }
 
-        if (columnExists("etudiants", "annee_debut") && columnExists("etudiants", "annee_entree")) {
-            int migrated = jdbcTemplate.update("""
-                    UPDATE etudiants
-                    SET annee_entree = annee_debut
-                    WHERE annee_entree IS NULL AND annee_debut IS NOT NULL
-                    """);
-            if (migrated > 0) {
-                log.info("Migration etudiants : {} annee_entree copiée(s) depuis annee_debut", migrated);
-            }
-        }
-
         for (String legacyColumn : new String[]{
-                "nom", "prenom", "genre", "annee_debut", "formation_id"
+                "nom", "prenom", "genre", "annee_debut", "annee_entree", "annee_sortie", "formation_id"
         }) {
             dropNotNullIfExists("etudiants", legacyColumn);
             dropColumnIfExists("etudiants", legacyColumn);
